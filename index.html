@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An interactive status map for the Ultra feature collection."
+    />
+    <title>North Seattle Parks</title>
+    <link rel="stylesheet" href="./vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="map-shell">
+      <div id="map" class="map" aria-label="Feature map"></div>
+
+      <section class="map-panel" aria-label="Map controls and legend">
+        <div class="eyebrow">Field map</div>
+        <div class="panel-heading">
+          <div>
+            <h1>North Seattle Parks</h1>
+            <p>Click any shape to toggle its status.</p>
+          </div>
+          <div class="count" aria-live="polite">
+            <strong id="marked-count">0</strong>
+            <span>of <span id="total-count">—</span> marked</span>
+          </div>
+        </div>
+
+        <div class="legend" aria-label="Feature status colors">
+          <span><i class="swatch swatch-marked"></i>Marked</span>
+          <span><i class="swatch swatch-unmarked"></i>Not marked</span>
+        </div>
+        <p class="storage-note">Changes are saved on this device.</p>
+      </section>
+
+      <div id="map-status" class="map-status" role="status">
+        <span class="spinner"></span>
+        <span id="status-message">Loading features…</span>
+      </div>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
